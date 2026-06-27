@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Ride Requests</h2>
+<div class="table-responsive">
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr><th>Route</th><th>Preferred Date</th><th>Seats</th><th>Status</th><th>Posted</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for req in requests %}
+        <tr>
+            <td>{{ req.pickup_location.split(',')[0] }} → {{ req.destination.split(',')[0] }}</td>
+            <td>{{ req.preferred_date or 'Flexible' }}</td>
+            <td>{{ req.seats_needed }}</td>
+            <td><span class="badge bg-{{ 'warning' if req.status == 'pending' else 'secondary' }}">{{ req.status }}</span></td>
+            <td>{{ req.created_at }}</td>
+            <td>
+                {% if req.status == 'pending' %}
+                <form method="post" action="{{ url_for('cancel_request', request_id=req.id) }}">
+                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="text-center">No requests yet. <a href="{{ url_for('request_ride') }}">Create one</a></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

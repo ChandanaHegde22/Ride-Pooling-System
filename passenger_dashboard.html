@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Passenger Dashboard</h2>
+<p class="text-muted">Search route-matched rides, request rides, and manage bookings.</p>
+<div class="row g-3">
+    <div class="col-md-3"><a href="{{ url_for('search_rides') }}" class="card action-card text-decoration-none"><div class="card-body"><h5>Search Rides</h5><p>Route-based matching with live map.</p></div></a></div>
+    <div class="col-md-3"><a href="{{ url_for('request_ride') }}" class="card action-card text-decoration-none"><div class="card-body"><h5>Request Ride</h5><p>Post your route for drivers.</p></div></a></div>
+    <div class="col-md-3"><a href="{{ url_for('my_bookings') }}" class="card action-card text-decoration-none"><div class="card-body"><h5>My Bookings</h5><p>Confirmed rides & fare share.</p></div></a></div>
+    <div class="col-md-3"><a href="{{ url_for('my_requests') }}" class="card action-card text-decoration-none"><div class="card-body"><h5>My Requests</h5><p>{{ pending_requests }} pending request(s).</p></div></a></div>
+</div>
+{% endblock %}

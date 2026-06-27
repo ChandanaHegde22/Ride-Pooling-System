@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ back_url }}" class="btn btn-outline-secondary btn-sm mb-3">← Back</a>
+<h2>Ride #{{ ride.id }}</h2>
+<p class="text-muted">{{ ride.pickup_location }} → {{ ride.destination }}</p>
+
+<div id="ride-map" class="map-container map-container-lg mb-4"></div>
+
+<div class="row g-3">
+    <div class="col-md-3"><div class="card"><div class="card-body"><small class="text-muted">Date & Time</small><div>{{ ride.ride_date }} {{ ride.ride_time }}</div></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><small class="text-muted">Vehicle</small><div>{{ ride.vehicle_number }}</div></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><small class="text-muted">Seats</small><div>{{ ride.available_seats }}/{{ ride.total_seats }} available</div></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><small class="text-muted">Distance / Fare</small><div>{{ ride.distance_km or '—' }} km · ₹{{ ride.total_fare }}</div></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+renderRideDetailMap(
+    'ride-map',
+    {{ polyline|tojson }},
+    {{ ride.pickup_lat or 12.9716 }},
+    {{ ride.pickup_lng or 77.5946 }},
+    {{ ride.dest_lat or 12.9716 }},
+    {{ ride.dest_lng or 77.5946 }}
+);
+</script>
+{% endblock %}

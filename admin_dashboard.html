@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<h4 class="mt-4">Users</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-sm align-middle">
+<thead class="table-dark"><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th></tr></thead>
+<tbody>{% for user in users %}<tr><td>{{ user.id }}</td><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.phone }}</td><td>{{ user.role }}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+
+<h4 class="mt-4">Rides</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-sm align-middle">
+<thead class="table-dark"><tr><th>ID</th><th>Driver</th><th>Route</th><th>Date</th><th>Seats</th><th>Distance</th><th>Fare</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for ride in rides %}
+<tr>
+    <td>{{ ride.id }}</td><td>{{ ride.driver_name }}</td>
+    <td>{{ ride.pickup_location.split(',')[0] }} → {{ ride.destination.split(',')[0] }}</td>
+    <td>{{ ride.ride_date }}</td>
+    <td>{{ ride.available_seats }}/{{ ride.total_seats }}</td>
+    <td>{{ ride.distance_km or '—' }} km</td>
+    <td>₹{{ ride.total_fare }}</td><td>{{ ride.status }}</td>
+    <td><form method="post" action="{{ url_for('delete_ride', ride_id=ride.id) }}" onsubmit="return confirm('Delete this ride?')"><button class="btn btn-sm btn-danger">Delete</button></form></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<h4 class="mt-4">Bookings</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-sm align-middle">
+<thead class="table-dark"><tr><th>ID</th><th>Passenger</th><th>Route</th><th>Seats</th><th>Fare Share</th><th>Status</th></tr></thead>
+<tbody>{% for booking in bookings %}<tr><td>{{ booking.id }}</td><td>{{ booking.passenger_name }}</td><td>{{ booking.pickup_location or '—' }} → {{ booking.destination or '—' }}</td><td>{{ booking.seats_booked }}</td><td>₹{{ booking.fare_share }}</td><td>{{ booking.booking_status }}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+
+<h4 class="mt-4">Ride Requests</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-sm align-middle">
+<thead class="table-dark"><tr><th>ID</th><th>Passenger</th><th>Route</th><th>Date</th><th>Seats</th><th>Status</th></tr></thead>
+<tbody>{% for req in requests %}<tr><td>{{ req.id }}</td><td>{{ req.passenger_name }}</td><td>{{ req.pickup_location.split(',')[0] }} → {{ req.destination.split(',')[0] }}</td><td>{{ req.preferred_date or 'Flexible' }}</td><td>{{ req.seats_needed }}</td><td>{{ req.status }}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% endblock %}

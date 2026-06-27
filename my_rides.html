@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Posted Rides</h2>
+<div class="table-responsive mb-5">
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>Route</th><th>Date</th><th>Time</th><th>Vehicle</th><th>Seats</th><th>Distance</th><th>Fare</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for ride in rides %}
+        <tr>
+            <td>{{ ride.id }}</td>
+            <td>{{ ride.pickup_location.split(',')[0] }} → {{ ride.destination.split(',')[0] }}</td>
+            <td>{{ ride.ride_date }}</td>
+            <td>{{ ride.ride_time }}</td>
+            <td>{{ ride.vehicle_number }}</td>
+            <td>
+                <span class="badge bg-{{ 'success' if ride.available_seats > 0 else 'secondary' }}">
+                    {{ ride.available_seats }}/{{ ride.total_seats }}
+                </span>
+            </td>
+            <td>{{ ride.distance_km or '—' }} km</td>
+            <td>₹{{ ride.total_fare }}</td>
+            <td><span class="badge bg-success">{{ ride.status }}</span></td>
+            <td><a href="{{ url_for('view_ride', ride_id=ride.id) }}" class="btn btn-sm btn-outline-primary">Map</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="10" class="text-center">No rides posted yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<h3>Passenger Bookings</h3>
+<div class="table-responsive">
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr><th>Passenger</th><th>Phone</th><th>Their Route</th><th>Seats</th><th>Fare Share</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.passenger_name }}</td>
+            <td>{{ booking.passenger_phone }}</td>
+            <td>
+                {% if booking.pickup_location %}
+                    {{ booking.pickup_location.split(',')[0] }} → {{ booking.destination.split(',')[0] }}
+                {% else %}
+                    Full route
+                {% endif %}
+            </td>
+            <td>{{ booking.seats_booked }}</td>
+            <td>₹{{ booking.fare_share }}</td>
+            <td>{{ booking.booking_status }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="text-center">No bookings yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

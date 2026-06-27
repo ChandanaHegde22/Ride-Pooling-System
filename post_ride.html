@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card form-card-wide mx-auto">
+    <h2 class="mb-1">Post a Ride</h2>
+    <p class="text-muted mb-3">Set pickup & destination on the map. Route is computed via OSRM.</p>
+    <div id="post-ride-map" class="map-container map-container-lg"></div>
+    <p class="small text-muted mb-3">Route: <span id="route-distance">Select locations to preview</span></p>
+    <form method="post" id="post-ride-form">
+        <div class="row g-3">
+            <div class="col-md-6 location-field">
+                <label class="form-label">Pickup Location</label>
+                <input class="form-control" name="pickup_location" placeholder="e.g. Rajajinagar, Bangalore" required autocomplete="off">
+                <input type="hidden" name="pickup_lat">
+                <input type="hidden" name="pickup_lng">
+            </div>
+            <div class="col-md-6 location-field">
+                <label class="form-label">Destination</label>
+                <input class="form-control" name="destination" placeholder="e.g. Electronic City, Bangalore" required autocomplete="off">
+                <input type="hidden" name="dest_lat">
+                <input type="hidden" name="dest_lng">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Date</label>
+                <input class="form-control" type="date" name="ride_date" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Time</label>
+                <input class="form-control" type="time" name="ride_time" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Vehicle Number</label>
+                <input class="form-control" name="vehicle_number" placeholder="KA01AB1234" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Total Seats</label>
+                <input class="form-control" type="number" name="total_seats" min="1" max="8" value="4" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Total Fare (₹)</label>
+                <input class="form-control" type="number" step="0.01" name="total_fare" min="1" placeholder="800" required>
+            </div>
+        </div>
+        <button class="btn btn-primary w-100 mt-4">Post Ride</button>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>setupRouteMapForm('post-ride-form', 'post-ride-map');</script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Bookings</h2>
+<div class="table-responsive">
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr><th>Your Route</th><th>Date</th><th>Time</th><th>Driver</th><th>Vehicle</th><th>Seats</th><th>Fare Share</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.display_pickup.split(',')[0] }} → {{ booking.display_destination.split(',')[0] }}</td>
+            <td>{{ booking.ride_date }}</td>
+            <td>{{ booking.ride_time }}</td>
+            <td>{{ booking.driver_name }}<br><small>{{ booking.driver_phone }}</small></td>
+            <td>{{ booking.vehicle_number }}</td>
+            <td>{{ booking.seats_booked }}</td>
+            <td><strong>₹{{ booking.fare_share }}</strong></td>
+            <td><span class="badge bg-{{ 'success' if booking.booking_status == 'confirmed' else 'secondary' }}">{{ booking.booking_status }}</span></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="8" class="text-center">No bookings yet. <a href="{{ url_for('search_rides') }}">Search rides</a></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+<div class="alert alert-light border mt-3">
+    <strong>Fare sharing:</strong> Your fare share = (total ride fare ÷ total booked seats) × your seats.
+    It updates automatically when more passengers book the same ride.
+</div>
+{% endblock %}

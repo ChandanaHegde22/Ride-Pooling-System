@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Matching Rides</h2>
+<p class="text-muted">
+    {{ pickup }} → {{ destination }}
+    · Mode: <b>{{ 'Route corridor' if match_mode == 'route' else 'Exact match' }}</b>
+</p>
+
+{% if search_polyline %}
+<div id="results-map" class="map-container map-container-lg mb-4"></div>
+{% endif %}
+
+<div class="row g-3">
+{% for ride in rides %}
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="mb-0">{{ ride.pickup_location.split(',')[0] }} → {{ ride.destination.split(',')[0] }}</h5>
+                    {% if ride.match_type == 'route' %}
+                        <span class="badge badge-route">Route match</span>
+                    {% else %}
+                        <span class="badge badge-exact">Exact match</span>
+                    {% endif %}
+                </div>
+                {% if ride.match_info %}
+                <p class="small text-muted mb-2">
+                    Your segment: ~{{ ride.match_info.segment_km }} km
+                    (pickup {{ ride.match_info.pickup_offset_km }} km off route,
+                    drop {{ ride.match_info.dest_offset_km }} km off route)
+                </p>
+                {% endif %}
+                <p class="mb-1"><b>Driver:</b> {{ ride.driver_name }} · {{ ride.driver_phone }}</p>
+                <p class="mb-1"><b>Date:</b> {{ ride.ride_date }} at {{ ride.ride_time }}</p>
+                <p class="mb-1"><b>Vehicle:</b> {{ ride.vehicle_number }}</p>
+                <p class="mb-1"><b>Distance:</b> {{ ride.distance_km or '—' }} km</p>
+                <p class="mb-1">
+                    <b>Seats:</b>
+                    <span class="badge bg-{{ 'success' if ride.available_seats > 1 else 'warning' }}">
+                        {{ ride.available_seats }}/{{ ride.total_seats }} available
+                    </span>
+                </p>
+                <p class="mb-3"><b>Total Fare:</b> ₹{{ ride.total_fare }}
+                    <small class="text-muted">(split among booked seats)</small>
+                </p>
+                <form method="post" action="{{ url_for('book_ride', ride_id=ride.id) }}" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="pickup_location" value="{{ pickup }}">
+                    <input type="hidden" name="destination" value="{{ destination }}">
+                    <input type="hidden" name="pickup_lat" value="{{ pickup_lat }}">
+                    <input type="hidden" name="pickup_lng" value="{{ pickup_lng }}">
+                    <input type="hidden" name="dest_lat" value="{{ dest_lat }}">
+                    <input type="hidden" name="dest_lng" value="{{ dest_lng }}">
+                    <label class="small mb-0">Seats:</label>
+                    <input class="form-control" style="max-width:80px" type="number" name="seats_booked" min="1" max="{{ ride.available_seats }}" value="1" required>
+                    <button class="btn btn-success flex-grow-1">Book Ride</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            No matching rides found for this route.
+            <a href="{{ url_for('request_ride') }}?pickup={{ pickup|urlencode }}&destination={{ destination|urlencode }}">Post a ride request</a>
+            so drivers can see your need.
+        </div>
+    </div>
+{% endfor %}
+</div>
+<a href="{{ url_for('search_rides') }}" class="btn btn-outline-secondary mt-4">← New Search</a>
+{% endblock %}
+{% block scripts %}
+{% if search_polyline %}
+<script>
+renderResultsMap(
+    'results-map',
+    {{ search_polyline|tojson }},
+    {{ rides|tojson }},
+    {{ pickup_lat }},
+    {{ pickup_lng }},
+    {{ dest_lat }},
+    {{ dest_lng }}
+);
+</script>
+{% endif %}
+{% endblock %}

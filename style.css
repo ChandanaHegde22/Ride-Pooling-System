@@ -1,0 +1,98 @@
+body {
+    background: #f5f7fb;
+}
+.hero {
+    background: linear-gradient(135deg, #ffffff, #dff1ff);
+    border: 1px solid #e3edf7;
+}
+.form-card {
+    max-width: 560px;
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+.form-card-wide {
+    max-width: 900px;
+}
+.action-card {
+    color: #1d2733;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+.card {
+    border-radius: 16px;
+}
+.table {
+    background: white;
+}
+.map-container {
+    height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+    margin-bottom: 1rem;
+}
+.map-container-lg {
+    height: 420px;
+}
+.location-field {
+    position: relative;
+}
+.location-suggestions {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+}
+.suggestion-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+}
+.suggestion-item:hover {
+    background: #f0f7ff;
+}
+.map-pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.map-pin span {
+    transform: rotate(45deg);
+}
+.map-pin-green { background: #16a34a; }
+.map-pin-red { background: #dc2626; }
+.map-pin-blue { background: #2563eb; }
+.badge-route { background: #7c3aed; }
+.badge-exact { background: #0891b2; }
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background: #e8f4ff;
+}

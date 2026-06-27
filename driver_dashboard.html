@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Driver Dashboard</h2>
+<p class="text-muted">Post rides with map routes, manage seats, and view passenger requests.</p>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><a href="{{ url_for('post_ride') }}" class="card action-card text-decoration-none"><div class="card-body"><h4>Post New Ride</h4><p>Create a ride with map-based route.</p></div></a></div>
+    <div class="col-md-4"><a href="{{ url_for('my_rides') }}" class="card action-card text-decoration-none"><div class="card-body"><h4>My Rides</h4><p>View rides, seats & bookings.</p></div></a></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h4>Pending Requests</h4><p class="display-6 mb-0">{{ pending_requests|length }}</p></div></div></div>
+</div>
+
+{% if pending_requests %}
+<h4>Passenger Ride Requests</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr><th>Passenger</th><th>Phone</th><th>Route</th><th>Date</th><th>Seats</th><th>Posted</th></tr>
+    </thead>
+    <tbody>
+    {% for req in pending_requests %}
+        <tr>
+            <td>{{ req.passenger_name }}</td>
+            <td>{{ req.passenger_phone }}</td>
+            <td>{{ req.pickup_location.split(',')[0] }} → {{ req.destination.split(',')[0] }}</td>
+            <td>{{ req.preferred_date or 'Flexible' }}</td>
+            <td>{{ req.seats_needed }}</td>
+            <td>{{ req.created_at }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

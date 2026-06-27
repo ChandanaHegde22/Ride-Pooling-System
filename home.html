@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero rounded-4 p-5 text-center">
+    <h1 class="display-5 fw-bold">FindRide – Ride Pooling</h1>
+    <p class="lead mt-3">Uber-style ride pooling with route matching, live maps, seat booking, and automatic fare sharing.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-dark btn-lg">Login</a>
+</div>
+<div class="row mt-4 g-3">
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">🚗</div>
+                <h5>Driver Rides</h5>
+                <p>Post rides with map-based pickup & drop, route preview, seats, and total fare.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">🔍</div>
+                <h5>Route Matching</h5>
+                <p>Passengers find rides along the same corridor — not just exact address matches.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">💺</div>
+                <h5>Seat Management</h5>
+                <p>Real-time seat availability with booking limits and duplicate-booking prevention.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">₹</div>
+                <h5>Fare Distribution</h5>
+                <p>Total fare splits equally across all booked seats when new passengers join.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<p class="text-center text-muted mt-4 mb-0">Powered by OpenStreetMap · Nominatim · OSRM (free, no API key)</p>
+{% endblock %}
